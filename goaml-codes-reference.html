@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>goAML Code Reference — Nu Global</title>
+<style>
+:root{
+  --p:#820AD1;--pp:#F3E8FD;--pm:#D4A8F4;
+  --v1:#B84000;--v1p:#FEF0E6;--v1b:#E8B48A;
+  --v2:#7A3800;--v2p:#FFF5EE;--v2b:#D4A87A;
+  --g1:#0A7A3E;--g1p:#E6F7EE;--g1b:#7DC4A0;
+  --g2:#0D5530;--g2p:#F0FAF4;--g2b:#88C4A4;
+  --b:#0A5C9E;--bp:#E6F0FB;--bm:#A3C4E8;
+  --red:#B00000;--redp:#FFEAEA;--redb:#E8A0A0;
+  --grn:#0A7A3E;--grnp:#E6F7EE;--grnb:#7DC4A0;
+  --bk:#1A1A1A;--gr:#717171;--gl:#B0B0B0;--bg:#F4F4F6;--br:#E0E0E6;--wh:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--bk);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;min-height:100vh}
+
+/* NAV */
+.nav{background:var(--p);padding:0 22px;height:50px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100}
+.logo{width:24px;height:24px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px}
+.nav-title{font-weight:700;font-size:14px;color:#fff}
+.nav-sub{font-size:10px;color:rgba(255,255,255,.7)}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:600;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:2px 9px;border-radius:20px}
+
+/* SELECTOR */
+.sel-wrap{background:var(--wh);border-bottom:2px solid var(--br);padding:14px 22px}
+.sel-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.sel-row:last-child{margin-bottom:0}
+.type-badge{font-size:10px;font-weight:700;padding:4px 9px;border-radius:12px;flex-shrink:0;margin-top:1px}
+.sar-badge{background:var(--pp);color:var(--p);border:1.5px solid var(--pm)}
+.str-badge{background:var(--bp);color:var(--b);border:1.5px solid var(--bm)}
+.btns{display:flex;flex-wrap:wrap;gap:5px}
+.sc-btn{padding:5px 12px;border-radius:20px;border:1.5px solid var(--br);background:var(--wh);font-size:11px;font-weight:500;color:var(--gr);cursor:pointer;transition:all .15s}
+.sc-btn:hover{border-color:var(--p);color:var(--p);background:var(--pp)}
+.sc-btn.sar-on{border-color:var(--p);color:var(--p);background:var(--pp);font-weight:700}
+.sc-btn.str-on{border-color:var(--b);color:var(--b);background:var(--bp);font-weight:700}
+
+/* CONTENT */
+.wrap{padding:16px 22px 80px;max-width:1280px}
+.hint{text-align:center;padding:50px 20px;color:var(--gr);font-size:13px}
+.panels{display:none}
+
+/* GRID LAYOUT */
+.row{display:grid;gap:14px;margin-bottom:14px}
+.row-2{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.row-2{grid-template-columns:1fr}}
+
+/* CARD */
+.card{background:var(--wh);border:1px solid var(--br);border-radius:10px;overflow:hidden}
+.card-hd{padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--br)}
+.card-ico{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.card-ttl{font-size:12px;font-weight:700;line-height:1.2}
+.card-sub{font-size:10px;color:var(--gr);margin-top:1px}
+.card-ct{margin-left:auto;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.card-bd{padding:10px 12px;max-height:380px;overflow-y:auto}
+
+/* ── M-CODES ── */
+.m-item{padding:8px 10px;border-radius:7px;margin-bottom:6px;cursor:pointer;border:1.5px solid var(--br);background:#FAFAFA;transition:all .15s;user-select:none}
+.m-item:last-child{margin-bottom:0}
+.m-item:hover{border-color:var(--pm);background:var(--pp)}
+.m-item.sel{border-color:var(--p);background:var(--pp)}
+.m-item.no-desc{opacity:.5;cursor:default}
+.m-top{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.m-code{font-size:12px;font-weight:700;color:var(--p)}
+.m-when{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:1px 6px;border-radius:10px;background:var(--pp);color:var(--p);border:1px solid var(--pm)}
+.m-when.mw-primary{background:#E8D0FC;color:#5A0A9E}
+.m-when.mw-sit{background:var(--pp);color:var(--p)}
+.m-when.mw-fup{background:#EEE;color:var(--gr)}
+.m-desc{font-size:10px;color:#444;line-height:1.4}
+.m-sel-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--br);background:#fff;margin-left:auto;flex-shrink:0;transition:all .15s}
+.m-item.sel .m-sel-dot{background:var(--p);border-color:var(--p)}
+
+/* ── V-CODES ── */
+.v-list{display:flex;flex-direction:column;gap:5px}
+.tier-sep{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gl);padding:5px 0 3px;border-bottom:1px solid var(--br);margin-bottom:3px}
+.tier-sep:not(:first-child){margin-top:6px}
+.v-item{padding:7px 9px;border-radius:7px;cursor:pointer;border:1.5px solid;transition:all .12s;user-select:none}
+.v-item.t1{background:var(--v1p);border-color:var(--v1b);color:var(--v1)}
+.v-item.t2{background:var(--v2p);border-color:var(--v2b);color:var(--v2)}
+.v-item.sel.t1{box-shadow:0 0 0 2px var(--v1);border-color:var(--v1)}
+.v-item.sel.t2{box-shadow:0 0 0 2px var(--v2);border-color:var(--v2)}
+.v-top{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.v-code{font-size:11px;font-weight:700}
+.v-name{font-size:10px;font-weight:600;opacity:.9}
+.v-when{font-size:9px;font-weight:700;margin-left:auto;opacity:.7;text-transform:uppercase}
+.v-desc{font-size:10px;opacity:.8;line-height:1.35;margin-top:2px}
+.v-chk{width:13px;height:13px;border-radius:4px;border:1.5px solid currentColor;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:.5;transition:all .12s}
+.v-item.sel .v-chk{opacity:1;background:currentColor}
+.v-item.sel .v-chk::after{content:'✓';font-size:8px;color:#fff;font-weight:700}
+
+/* ── G-CODES (same pattern) ── */
+.g-item{padding:7px 9px;border-radius:7px;cursor:pointer;border:1.5px solid;transition:all .12s;user-select:none}
+.g-item.t1{background:var(--g1p);border-color:var(--g1b);color:var(--g1)}
+.g-item.t2{background:var(--g2p);border-color:var(--g2b);color:var(--g2)}
+.g-item.sel.t1{box-shadow:0 0 0 2px var(--g1);border-color:var(--g1)}
+.g-item.sel.t2{box-shadow:0 0 0 2px var(--g2);border-color:var(--g2)}
+.g-chk{width:13px;height:13px;border-radius:4px;border:1.5px solid currentColor;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:.5;transition:all .12s}
+.g-item.sel .g-chk{opacity:1;background:currentColor}
+.g-item.sel .g-chk::after{content:'✓';font-size:8px;color:#fff;font-weight:700}
+
+/* ── B-CODES ── */
+.b-item{padding:8px 10px;border-radius:7px;margin-bottom:6px;cursor:pointer;border:1.5px solid;transition:all .12s;user-select:none}
+.b-item:last-child{margin-bottom:0}
+.b-item.bm{background:var(--redp);border-color:var(--redb);color:var(--red)}
+.b-item.bs{background:var(--grnp);border-color:var(--grnb);color:var(--grn)}
+.b-item.sel.bm{box-shadow:0 0 0 2px var(--red)}
+.b-item.sel.bs{box-shadow:0 0 0 2px var(--grn)}
+.b-top{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.b-code{font-size:12px;font-weight:700}
+.b-status{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:1px 6px;border-radius:10px}
+.bm .b-status{background:var(--red);color:#fff}
+.bs .b-status{background:var(--grn);color:#fff}
+.b-name{font-size:10px;font-weight:600;opacity:.9;margin-bottom:2px}
+.b-desc{font-size:10px;opacity:.8;line-height:1.35}
+.b-chk{width:13px;height:13px;border-radius:4px;border:1.5px solid currentColor;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:.4;transition:all .12s}
+.b-item.sel .b-chk{opacity:1;background:currentColor}
+.b-item.sel .b-chk::after{content:'✓';font-size:8px;color:#fff;font-weight:700}
+
+/* SUMMARY DOCK */
+.dock{position:fixed;bottom:0;left:0;right:0;background:var(--wh);border-top:2px solid var(--br);padding:10px 22px;display:flex;align-items:center;gap:10px;z-index:50;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.dock-count{font-size:11px;color:var(--gr)}
+.dock-count b{color:var(--bk);font-size:13px}
+.dock-spacer{flex:1}
+.btn-sum{background:var(--p);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn-sum:hover{background:#6A08B0}
+.btn-clr{background:var(--wh);color:var(--gr);border:1px solid var(--br);padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--wh);border-radius:12px;width:100%;max-width:640px;max-height:85vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-hd{padding:14px 18px;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:8px}
+.modal-ttl{font-size:14px;font-weight:700;flex:1}
+.modal-cls{background:none;border:none;font-size:18px;cursor:pointer;color:var(--gr);padding:0 4px;line-height:1}
+.modal-bd{padding:16px 18px;overflow-y:auto;flex:1}
+.sum-section{margin-bottom:14px}
+.sum-head{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--br)}
+.sum-codes{display:flex;flex-wrap:wrap;gap:5px}
+.sum-pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.sp-m{background:var(--pp);color:var(--p);border:1px solid var(--pm)}
+.sp-v1{background:var(--v1p);color:var(--v1);border:1px solid var(--v1b)}
+.sp-v2{background:var(--v2p);color:var(--v2);border:1px solid var(--v2b)}
+.sp-g1{background:var(--g1p);color:var(--g1);border:1px solid var(--g1b)}
+.sp-g2{background:var(--g2p);color:var(--g2);border:1px solid var(--g2b)}
+.sp-bm{background:var(--redp);color:var(--red);border:1px solid var(--redb)}
+.sp-bs{background:var(--grnp);color:var(--grn);border:1px solid var(--grnb)}
+.modal-ft{padding:12px 18px;border-top:1px solid var(--br);display:flex;gap:8px;justify-content:flex-end}
+.btn-copy{background:var(--p);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-copy:hover{background:#6A08B0}
+.copy-ok{font-size:11px;color:var(--g1);display:none}
+.empty-sum{text-align:center;padding:20px;color:var(--gr);font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="logo">N</div>
+  <div>
+    <div class="nav-title">goAML Code Reference</div>
+    <div class="nav-sub">Nu Global AG</div>
+  </div>
+  <div class="nav-badge">Family Code · B-Code Matrix · All Scenarios</div>
+</div>
+
+<div class="sel-wrap">
+  <div class="sel-row">
+    <span class="type-badge sar-badge">SAR</span>
+    <div class="btns">
+      <button class="sc-btn" onclick="pick(this,'sar1')">Aborted Relationship</button>
+      <button class="sc-btn" onclick="pick(this,'sar2')">Adverse Media &amp; External Intelligence</button>
+      <button class="sc-btn" onclick="pick(this,'sar3')">KYC Profile Discrepancy</button>
+      <button class="sc-btn" onclick="pick(this,'sar4')">Sanctions &amp; Terrorism (TF)</button>
+    </div>
+  </div>
+  <div class="sel-row">
+    <span class="type-badge str-badge">STR</span>
+    <div class="btns">
+      <button class="sc-btn" onclick="pick(this,'str1')">VA Transfer (wallet to wallet)</button>
+      <button class="sc-btn" onclick="pick(this,'str2')">Crypto Exchange (same client)</button>
+      <button class="sc-btn" onclick="pick(this,'str3')">P2P Transfer (both suspicious)</button>
+      <button class="sc-btn" onclick="pick(this,'str4')">FIAT Payment — leg 1</button>
+      <button class="sc-btn" onclick="pick(this,'str5')">VA Purchase — leg 2</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hint" id="hint">Select a scenario to view and choose the applicable goAML codes.</div>
+  <div class="panels" id="panels">
+    <div class="row row-2">
+      <!-- M-CODES -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-ico" style="background:var(--pp)">📄</div>
+          <div>
+            <div class="card-ttl" style="color:var(--p)">M-Codes — Report Modules</div>
+            <div class="card-sub">Applicable to this scenario · click to select</div>
+          </div>
+          <div class="card-ct" style="background:var(--pp);color:var(--p);border:1px solid var(--pm)" id="cnt-m">0 sel.</div>
+        </div>
+        <div class="card-bd" id="col-m"></div>
+      </div>
+      <!-- B-CODES -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-ico" style="background:var(--bp)">📎</div>
+          <div>
+            <div class="card-ttl" style="color:var(--b)">B-Codes — Annexes &amp; Attachments</div>
+            <div class="card-sub"><span style="color:var(--red)">■</span> Mandatory &nbsp; <span style="color:var(--grn)">■</span> Situational</div>
+          </div>
+          <div class="card-ct" style="background:var(--bp);color:var(--b);border:1px solid var(--bm)" id="cnt-b">0 sel.</div>
+        </div>
+        <div class="card-bd" id="col-b"></div>
+      </div>
+    </div>
+    <div class="row row-2">
+      <!-- V-CODES -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-ico" style="background:var(--v1p)">⚖️</div>
+          <div>
+            <div class="card-ttl" style="color:var(--v1)">V-Codes — Predicate Offences</div>
+            <div class="card-sub">
+              <span style="display:inline-block;width:9px;height:9px;background:var(--v1p);border:1.5px solid var(--v1b);border-radius:2px;margin-right:3px"></span>Tier 1 Primary &nbsp;
+              <span style="display:inline-block;width:9px;height:9px;background:var(--v2p);border:1.5px solid var(--v2b);border-radius:2px;margin-right:3px"></span>Tier 2 Secondary
+            </div>
+          </div>
+          <div class="card-ct" style="background:var(--v1p);color:var(--v1);border:1px solid var(--v1b)" id="cnt-v">0 sel.</div>
+        </div>
+        <div class="card-bd" id="col-v"></div>
+      </div>
+      <!-- G-CODES -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-ico" style="background:var(--g1p)">🔍</div>
+          <div>
+            <div class="card-ttl" style="color:var(--g1)">G-Codes — Grounds for Filing</div>
+            <div class="card-sub">
+              <span style="display:inline-block;width:9px;height:9px;background:var(--g1p);border:1.5px solid var(--g1b);border-radius:2px;margin-right:3px"></span>Tier 1 Primary &nbsp;
+              <span style="display:inline-block;width:9px;height:9px;background:var(--g2p);border:1.5px solid var(--g2b);border-radius:2px;margin-right:3px"></span>Tier 2 Secondary
+            </div>
+          </div>
+          <div class="card-ct" style="background:var(--g1p);color:var(--g1);border:1px solid var(--g1b)" id="cnt-g">0 sel.</div>
+        </div>
+        <div class="card-bd" id="col-g"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCK -->
+<div class="dock" id="dock" style="display:none">
+  <div class="dock-count"><b id="dock-n">0</b> codes selected</div>
+  <div class="dock-spacer"></div>
+  <button class="btn-clr" onclick="clearAll()">Clear selection</button>
+  <button class="btn-sum" onclick="openSummary()">View summary &amp; copy →</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-ttl">Summary of selected codes</div>
+      <button class="modal-cls" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-bd" id="modal-bd"></div>
+    <div class="modal-ft">
+      <span class="copy-ok" id="copy-ok">✓ Copied to clipboard</span>
+      <button class="btn-copy" onclick="copySummary()">Copy text</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── TIER MEMBERSHIP ───────────────────────────────────────────────────
+const V_T1 = new Set(['1001V','1002V','1003V','1004V','1007V','1013V','1014V','1016V','1022V','1106','1108V','1109V','1116V','1130V','1131V','1138V','1139V','1140V','1141V','1147V','1155V','1157V','1159V','1164V','1166V','1206V']);
+const G_T1 = new Set(['2003G','2004G','2006G','2007G','2008G','2013G','2015G','2017G','2018G','2022G','2023G','2103G']);
+
+function vTier(code){return V_T1.has(code)?1:2}
+function gTier(code){return G_T1.has(code)?1:2}
+
+// ─── B-CODE DESCRIPTIONS ──────────────────────────────────────────────
+const BD = {
+  '3001B':['Identification Documents','Identity documents of matched/relevant individual(s).'],
+  '3002B':['Relationship Establishment','Document showing onboarding was initiated — application form, date/time of attempt.'],
+  '3004B':['Standard Forms (Form A)','Form A (beneficial owner) and any updated versions.'],
+  '3005B':['Ownership / Control Docs','Corporate structure documents, shareholder registers, UBO declarations.'],
+  '3006B':['Balance Overview / Proof of Balance','Balance overview as of report date · Overall volume (CHF) · Asset freezing decisions and blocking actions.'],
+  '3007B':['Account Statements','Complete transaction history 3–6 months+ · All transactions with dates, amounts, parties.'],
+  '3008B':['Suspicious TX Details','Full TX record: TXID, wallets, blockchain data, rates, fees, timestamps.'],
+  '3009B':['Evidence of Suspicion','Evidence triggering the report: KYT report, screening results, adverse media article, sanctions list entry with version & date.'],
+  '3010B':['Clarification Records (Dossier)','Analyst professional judgment: trigger → procedures → findings → assessment → decision + legal basis → references to other B-codes.'],
+  '3012B':['KYC Documentation','Full KYC file: identity verification, Source of Wealth, risk assessment, screening results, all periodic review updates.'],
+  '3013B':['EDD Documentation (2LoD)','Full EDD report: background investigation, SOW deep dive, legitimacy verification, gap analysis, updated risk rating, final conclusion.'],
+  '3014B':['Debit Advice','Attach if fiat debited or assets moved before blocking action — documents residual balance.'],
+  '3017B':['Art. 11a §1/3 – MROS RFI','Attach only if the trigger was a formal MROS Request for Information.'],
+  '3018B':['Art. 11a §2/3 – Bank Info','Attach if intelligence came from another Swiss financial institution under information-sharing regime.'],
+  '3023B':['Proof of Balance (Art. 9b AMLA)','Termination documentation: proof of final balance · File 0024M within 20 days.'],
+};
+
+// ─── SCENARIO DATA ─────────────────────────────────────────────────────
+// m: [code, when, desc]   when: 'primary'|'sit'|'fup'|''
+// v: [code, name, when, desc]
+// g: [code, name, when, desc]
+// b: [code, status]   status: 'M'|'S'
+const SCENARIOS = {
+sar1:{
+  label:'SAR — Aborted Relationship', type:'SAR',
+  m:[
+    ['0005M','primary','Core code for failed/refused onboarding. Use when the prospect abandons the process specifically at the AML documentation stage.'],
+    ['0003M','primary','If the aborted onboarding is linked to a specific predicate offence known at the time (e.g. fraud proceeds suspected), file alongside 0005M.'],
+    ['0002M','sit','If general ML suspicion exists beyond just the aborted onboarding (e.g. prior adverse media on the prospect), add as a co-filed code.'],
+  ],
+  v:[
+    ['1004V','Fraud - Social Engineering','Most likely','Prospect refusing SOW is a classic fraud indicator — funds likely from scam proceeds or misrepresented origin.'],
+    ['1138V','Forgery of documents','If forged docs','If the prospect provided any documents before abandoning — fake IDs, falsified bank statements, tampered SOW proofs — this code is mandatory.'],
+    ['1013V','Criminal organization - Money mule','Situational','If refusal pattern suggests a money mule or structured onboarding attempt by an organised group.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Use only when high suspicion exists but no specific offence can be identified from the available information.'],
+  ],
+  g:[
+    ['2006G','Opening of account','Mandatory','Red flags identified during onboarding — inconsistent documentation or suspicious behaviour at account setup. Always present in aborted relationship SARs.'],
+    ['2007G','Forgery','If forgery','If any documents were submitted and found to be forged or tampered before the prospect abandoned the process.'],
+    ['2022G','Economic background','Situational','If the declared profile (profession, income, source of wealth) is implausible or inconsistent before the abandonment.'],
+    ['2023G','Adverse Media','Situational','If the abandonment was triggered by Nu\'s own screening returning negative news on the prospect.'],
+    ['2009G','Third-party information','Situational','If another institution or fraud recall flagged the prospect before or during onboarding.'],
+  ],
+  b:[['3002B','M'],['3001B','S'],['3010B','M'],['3009B','S'],['3012B','S']],
+},
+sar2:{
+  label:'SAR — Adverse Media & External Intelligence', type:'SAR',
+  m:[
+    ['0002M','primary','Well-founded suspicion from credible adverse media. Use when the external source is reliable and the link to the client\'s assets is established.'],
+    ['0003M','primary','Use when the adverse media or intelligence identifies a specific predicate offence (e.g. fraud, corruption, embezzlement) connected to the client.'],
+    ['0001M','sit','Use when the media hit is present but not fully corroborated — slight suspicion only. Right to report rather than legal duty.'],
+    ['0009M','sit','When the external trigger is a formal MROS RFI on the client rather than media or a tip.'],
+    ['0010M','sit','When the intelligence comes from another Swiss bank or VASP sharing information under the information-sharing regime.'],
+    ['0024M','fup','Follow-up. File when the relationship is terminated as a result of the mandatory report triggered by the adverse media.'],
+    ['0023M','fup','Follow-up. File when the relationship is terminated following a voluntary 0001M report.'],
+  ],
+  v:[
+    ['1004V','Fraud - Social Engineering','Most common','Adverse media involving scams, Ponzi schemes, phishing, or misrepresentation cases.'],
+    ['1139V','Corruption','Situational','Media links client to bribery of public officials or PEP-related corruption cases.'],
+    ['1130V','Tax misdemeanor / 300,000 CHF','Mandatory if tax','Mandatory if the intelligence indicates tax evasion exceeding CHF 300,000 in a single period.'],
+    ['1013V','Criminal organization','Situational','Media or intelligence links client to an organised criminal network, money mule cell, or structured crime group.'],
+    ['1147V','Bankruptcy / debt crimes','Situational','Intelligence indicates concealment of assets or fraudulent bankruptcy proceedings.'],
+    ['1141V','Market manipulation','Situational','Adverse media involves insider trading, wash trading, or fictitious market transactions.'],
+    ['1206V','Money laundering - general','Situational','Use when the media confirms laundering activity but the predicate offence cannot be specifically identified.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Last resort when credible suspicion exists but no specific offence category matches the intelligence.'],
+  ],
+  g:[
+    ['2023G','Adverse Media','Mandatory','Always present when the trigger is a negative news report, World-Check hit, or public record on the client.'],
+    ['2009G','Third-party information','Mandatory','Use alongside 2023G when the intelligence comes from an external source — fraud recall, victim report, or whistleblower tip.'],
+    ['2011G','Info from Prosecution authorities','Situational','When an official inquiry, freezing order, or notification from police or prosecutors reveals a link to the current client.'],
+    ['2015G','MROS-Info','Situational','When MROS proactively shares information about a prior report involving the same client or related party.'],
+    ['2022G','Economic background','Situational','If the adverse media reveals a mismatch between the client\'s declared profile and the scale of assets or transactions.'],
+    ['2018G','Transactions-monitoring','Situational','If the adverse media hit is corroborated by a simultaneous TM alert on the account.'],
+  ],
+  b:[['3009B','M'],['3010B','M'],['3012B','M'],['3007B','S'],['3006B','S'],['3013B','S'],['3017B','S'],['3018B','S'],['3023B','S']],
+},
+sar3:{
+  label:'SAR — KYC Profile Discrepancy', type:'SAR',
+  m:[
+    ['0001M','primary','Default code for KYC discrepancy SARs — suspicion arises from the mismatch but no absolute proof of a predicate offence yet exists.'],
+    ['0002M','sit','Upgrade to this if the KYC review reveals well-founded — not merely slight — suspicion of ML, e.g. the profile mismatch is so extreme it cannot be legitimately explained.'],
+    ['0003M','sit','Use if the discrepancy review surfaces a specific predicate offence link — e.g. the client\'s real business is confirmed as operating an unlicensed investment scheme.'],
+    ['0023M','fup','Follow-up. File when the relationship is terminated after a 0001M voluntary SAR on the discrepancy.'],
+    ['0024M','fup','Follow-up. File when the relationship is terminated after a mandatory 0002M/0003M report triggered by the KYC review findings.'],
+  ],
+  v:[
+    ['1004V','Fraud - Social Engineering','Most common','KYC discrepancy often indicates the client misrepresented their profile at onboarding — a fraudulent inducement to establish the relationship.'],
+    ['1138V','Forgery of documents','Mandatory if applicable','Use when the SOW documentation, payslips, corporate records, or identity documents are found to be forged or tampered during the review.'],
+    ['1126V','Investment Schemes Act','Situational','If the review reveals the client is managing unlicensed investment funds or acting as an unregistered FINMA-regulated entity.'],
+    ['1139V','Corruption','Situational','If the discrepancy reveals PEP exposure, undeclared public office, or assets inconsistent with a declared public sector income.'],
+    ['1130V','Tax misdemeanor / 300,000 CHF','If tax','If the SOW review suggests undisclosed assets or income indicating tax evasion exceeding CHF 300,000.'],
+    ['1008V','Criminal mismanagement','Situational','If the client manages third-party assets as a fiduciary and the review reveals misappropriation or churning.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Use when the discrepancy is severe but the specific predicate offence cannot be identified from the available KYC information.'],
+  ],
+  g:[
+    ['2022G','Economic background','Mandatory','The defining factor for KYC discrepancy SARs — mismatch between declared income/profession and actual transaction volumes or asset levels.'],
+    ['2007G','Forgery','If forgery','Use when the periodic review identifies forged SOW documentation, tampered corporate records, or falsified identity materials.'],
+    ['2018G','Transactions-monitoring','Situational','If the KYC review was triggered by a TM alert — document both the monitoring rule and the resulting profile mismatch.'],
+    ['2016G','Audit/supervisory board','Situational','If the discrepancy was identified during an internal or external audit rather than a routine periodic review.'],
+    ['2023G','Adverse Media','Situational','If adverse media contributed to identifying or confirming the KYC discrepancy during the review.'],
+    ['2019G','Trust activity','Situational','If the discrepancy involves complex structures — shell companies, undisclosed beneficial owners, or opaque fiduciary arrangements.'],
+    ['2010G','Info from within the corporate group','Situational','If the discrepancy was identified through internal data sharing between Nu Global entities or branches.'],
+  ],
+  b:[['3012B','M'],['3010B','M'],['3013B','S'],['3004B','S'],['3005B','S'],['3007B','S'],['3009B','S'],['3023B','S']],
+},
+sar4:{
+  label:'SAR — Sanctions & Terrorism (TF)', type:'SAR',
+  m:[
+    ['0004M','primary','Mandatory code for all TF-related SARs. Use whenever the client is linked to terrorist financing, extremist organisations, or designated terrorist entities.'],
+    ['0002M','primary','File alongside 0004M for the general ML/criminal origin suspicion — sanctions matches involve both a TF risk and a broader asset criminality risk.'],
+    ['0003M','sit','Use in addition to 0004M if the sanctions match is linked to a specific predicate felony beyond TF — e.g. the designated individual is also known for drug trafficking or corruption.'],
+    ['0024M','fup','Mandatory follow-up. Relationship must be terminated following a sanctions/TF mandatory report. File 0024M immediately upon closure — do not delay.'],
+  ],
+  v:[
+    ['1014V','Financing terrorism','Mandatory for TF','Always present when the SAR involves any link to terrorist financing, extremist groups, or designated terrorist individuals.'],
+    ['1116V','International sanctions','Mandatory for sanctions','Always present when the trigger is a direct or indirect match with SECO, UN, EU, or OFAC consolidated lists.'],
+    ['1022V','Al-Qaeda / IS groups','Mandatory if Al-Qaeda/ISIS','Mandatory when the match involves Al-Qaeda, ISIS, or their direct affiliates. Use in addition to 1014V.'],
+    ['1166V','Terrorist training','Situational','Use when the intelligence indicates funds are financing travel or training for terrorist activities.'],
+    ['1016V','Misconduct in public office','Situational','Use when the sanctions match relates to violation of international sanctions by a public official or state-linked entity.'],
+    ['1139V','Corruption','Situational','Add if the sanctioned individual is also a PEP with associated corruption exposure.'],
+    ['1073V','Endangering public safety with weapons','Situational','Use when the sanctions or TF link involves arms trafficking, weapons proliferation, or dual-use goods.'],
+    ['1206V','Money laundering - general','Situational','Add as a secondary code when the sanctions match confirms asset laundering beyond the TF designation itself.'],
+    ['1207V','Termination technical code','Mandatory','Technical code documenting relationship termination. Always file with 0024M.'],
+  ],
+  g:[
+    ['2018G','Transactions-monitoring','Mandatory','Sanctions screening is a form of automated monitoring — always document the screening system, list version, and match details.'],
+    ['2013G','High-risk countries','Mandatory if applicable','Use when the sanctions match involves a jurisdiction subject to SECO embargo, FATF black/grey list, or UN sanctions regime.'],
+    ['2103G','Termination','Mandatory','Always present when the sanctions/TF finding leads directly to account closure. Documents the link between the investigation and the termination.'],
+    ['2023G','Adverse Media','Situational','Use when the sanctions match is corroborated by or first identified through adverse media or public intelligence.'],
+    ['2011G','Info from Prosecution authorities','Situational','Use when the TF link was identified through an official notification from fedpol, cantonal police, or a judicial authority.'],
+    ['2009G','Third-party information','Situational','Use when the initial alert came from an external source — another institution, law enforcement tip, or international financial intelligence unit.'],
+  ],
+  b:[['3009B','M'],['3001B','M'],['3010B','M'],['3006B','M'],['3023B','M'],['3007B','S'],['3012B','S'],['3005B','S'],['3014B','S']],
+},
+str1:{
+  label:'STR — VA Transfer (wallet to wallet)', type:'STR',
+  m:[
+    ['0002M','primary','Core mandatory code. Use when blockchain analytics confirms the wallet is linked to illicit sources (darknet, mixer, ransomware) or Travel Rule data is refused/incomplete.'],
+    ['0003M','primary','Use when the KYT tool identifies a specific predicate offence origin — e.g. wallet confirmed as receiving ransomware payments or hack proceeds. File alongside 0002M.'],
+    ['0004M','primary','Primary if TF. Mandatory when the destination or source wallet is linked to a designated terrorist entity or sanctioned address. Transactions need not look abnormal.'],
+    ['0001M','sit','Use for transfers to unhosted wallets with slight suspicion only — e.g. medium-risk KYT score without confirmed illicit link.'],
+    ['0024M','fup','Follow-up. File when the relationship is formally terminated following a mandatory 0002M/0003M/0004M report on this transaction.'],
+    ['0023M','fup','Follow-up. File when the relationship is terminated following a voluntary 0001M report on this transfer.'],
+  ],
+  v:[
+    ['1003V','Unauthorized data access - Hacking','Primary for hacks','Mandatory when KYT tool links the wallet to a confirmed exchange hack, private key theft, or credential compromise.'],
+    ['1007V','Extortion / Ransomware','Primary for ransomware','Mandatory when the wallet is flagged as a ransomware payment address by Chainalysis, TRM, or Elliptic.'],
+    ['1004V','Fraud - Social Engineering','Situational','Use when the inflow originates from a wallet associated with phishing, scam infrastructure, or social engineering operations.'],
+    ['1005V','Computer fraud','Situational','Use for smart contract exploits, automated protocol manipulation, or DeFi attack proceeds transiting through the wallet.'],
+    ['1014V','Financing terrorism','Mandatory if TF','Always present when the wallet has a confirmed TF link. File alongside 1116V for sanctioned addresses.'],
+    ['1116V','International sanctions','Mandatory if sanctions','Use when the counterparty wallet or VASP is on SECO, OFAC, UN, or EU consolidated lists.'],
+    ['1013V','Criminal organization - Money mule','Situational','Use when KYT clustering identifies the wallet as part of a coordinated money mule network or peeling chain operation.'],
+    ['1206V','Money laundering - general','Situational','Use when the mixer or tumbler link is confirmed but the underlying predicate offence cannot be identified from available blockchain data.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Use when high suspicion exists from analytics but no specific offence category can be assigned from the available data.'],
+  ],
+  g:[
+    ['2018G','Transactions-monitoring','Mandatory','Always present — the KYT tool alert (Chainalysis, TRM, Elliptic) is the primary detection mechanism. Document the tool name, risk score, and cluster category.'],
+    ['2013G','High-risk countries','Mandatory if applicable','Use when the counterparty VASP is in a FATF grey/black-listed jurisdiction or the destination country is under SECO embargo.'],
+    ['2017G','Smurfing','Situational','Use when peeling chain behaviour is detected — the transfer is one of many small outputs from the same source wallet.'],
+    ['2022G','Economic background','Situational','Use when the transfer amount or destination is inconsistent with the customer\'s declared profile.'],
+    ['2009G','Third-party information','Situational','Use when the alert is corroborated by an external source — fraud recall from another VASP, Travel Rule rejection, or victim report.'],
+    ['2003G','Various - General Category','Situational','Add when suspicion arises from a combination of factors — medium KYT score, incomplete Travel Rule data, and unusual transfer timing together.'],
+  ],
+  b:[['3008B','M'],['3009B','M'],['3010B','M'],['3012B','M'],['3007B','S'],['3006B','S'],['3023B','S']],
+},
+str2:{
+  label:'STR — Crypto Exchange (same client)', type:'STR',
+  m:[
+    ['0002M','primary','Use when the swap pattern is well-founded ML suspicion — layering via privacy coin, USDT/USDC cycling at a loss, or swap immediately followed by external withdrawal to unhosted wallet.'],
+    ['0003M','sit','Use when the asset being swapped is confirmed as derived from a specific predicate offence — e.g. BTC from a ransomware wallet being converted to Monero.'],
+    ['0001M','sit','Use for routine low-risk swaps that are unusual in volume or asset choice (e.g. first-time privacy coin purchase) but do not reach Art. 9 threshold. Requires a specific triggering swap transaction — cannot be used for general pattern concern.'],
+    ['0024M','fup','Follow-up. File when the relationship is terminated following a mandatory report triggered by the exchange activity.'],
+    ['0023M','fup','Follow-up. File when the relationship is terminated following a voluntary 0001M report on the exchange.'],
+  ],
+  v:[
+    ['1206V','Money laundering - general','Primary','Rapid cycling between assets (USDT → USDC → BTC → USDT) at a loss with no investment rationale is a textbook layering pattern.'],
+    ['1004V','Fraud - Social Engineering','Situational','Use when the asset being exchanged is traced to scam proceeds — e.g. romance scam victim sent BTC that is now being converted to obscure origin.'],
+    ['1005V','Computer fraud','Situational','Use when the input asset originates from a smart contract exploit, protocol manipulation, or DeFi attack — being swapped to obscure provenance.'],
+    ['1141V','Market manipulation','Situational','Use when the swap pattern constitutes wash trading — fictitious volume generation through repeated swaps to simulate legitimate trading activity.'],
+    ['1013V','Criminal organization - Money mule','Situational','Use when multiple accounts perform the same swap pattern simultaneously — coordinated layering by an organised group.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Last resort when the swap pattern is clearly suspicious but the predicate offence cannot be determined from available data.'],
+  ],
+  g:[
+    ['2018G','Transactions-monitoring','Mandatory','The internal TMS alert is the primary detection mechanism. Document the specific rule name, alert ID, and threshold breached.'],
+    ['2008G','Currency exchange','Mandatory','Always applicable to crypto-to-crypto swaps — unusual or rapid conversion between assets without clear investment purpose is the core suspicion factor.'],
+    ['2022G','Economic background','Situational','Use when the swap volume is inconsistent with the customer\'s declared income or business profile.'],
+    ['2004G','Transitory/Pass-through account','Situational','Use when the exchange account is being used as a pass-through — assets swapped and immediately transferred out without any holding period.'],
+    ['2017G','Smurfing','Situational','Use when the swap is part of a series of small exchanges designed to stay below internal velocity thresholds.'],
+    ['2021G','Securities','Situational','Use when the swap pattern constitutes market manipulation — wash trading or fictitious volume generation through repeated crypto swaps.'],
+  ],
+  b:[['3008B','M'],['3010B','M'],['3007B','M'],['3012B','M'],['3009B','S'],['3013B','S'],['3023B','S']],
+},
+str3:{
+  label:'STR — P2P Transfer (both suspicious)', type:'STR',
+  m:[
+    ['0002M','primary','Core mandatory code covering both the sender and recipient. The STR must document the suspicious nature of both accounts — not just the initiating party.'],
+    ['0003M','sit','Use when the P2P transfer is linked to a specific predicate offence — e.g. one account is a known scam recipient funnelling proceeds to an accomplice account.'],
+    ['0001M','sit','Use only when both accounts show slight suspicion — unusual transfer but no confirmed ML link. Requires a specific triggering transfer as the STR anchor.'],
+    ['0005M','sit','Use when the receiving account was created specifically for this transfer and KYC fails or is refused mid-process — the attempted transfer is the transaction anchor.'],
+    ['0024M','fup','Follow-up. File for each account terminated following the mandatory report. If both accounts are closed, two 0024M filings are required — one per relationship.'],
+    ['0023M','fup','Follow-up. File when one or both relationships are terminated following a voluntary 0001M report.'],
+  ],
+  v:[
+    ['1013V','Criminal organization - Money mule','Primary','Mandatory when the P2P pattern reveals a money mule network — multiple senders feeding one aggregator account, or structured distribution across recipient accounts.'],
+    ['1004V','Fraud - Social Engineering','Primary','Use when the sending account receives funds from scam victims and the P2P transfer moves those proceeds to a complicit recipient.'],
+    ['1001V','Misappropriation','Situational','Use when the sender has been entrusted with assets (e.g. as a fiduciary or agent) and is transferring them to a personal or associated account without authorisation.'],
+    ['1206V','Money laundering - general','Situational','Use when the pass-through nature of the transfer is confirmed but the underlying predicate offence is not identifiable from available account data.'],
+    ['1138V','Forgery of documents','Situational','Use when either account\'s onboarding documents are found to be forged during the investigation triggered by the P2P alert.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Last resort when both accounts are clearly suspicious but no specific predicate offence can be attributed from available information.'],
+  ],
+  g:[
+    ['2018G','Transactions-monitoring','Mandatory','The internal TMS velocity alert or aggregation rule that detected the P2P pattern. Document the rule ID, alert date, and both account references.'],
+    ['2017G','Smurfing','Mandatory','Use when multiple small transfers between the two accounts are designed to stay below internal or regulatory thresholds.'],
+    ['2004G','Transitory/Pass-through account','Mandatory','Use when the receiving account immediately re-transfers funds onward — the account functions as a relay, not a destination.'],
+    ['2022G','Economic background','Situational','Use when the transfer amount is inconsistent with either account\'s declared profile.'],
+    ['2006G','Opening of account','Situational','Use when the receiving account was recently opened and shows no activity other than receiving this transfer — a purpose-built mule account indicator.'],
+    ['2009G','Third-party information','Situational','Use when an external source — fraud recall, victim report, or another institution — links one of the accounts to known fraud infrastructure.'],
+    ['2010G','Info from within the corporate group','Situational','Use when the link between the two suspicious accounts was identified through internal data sharing between Nu Global entities or branches.'],
+  ],
+  b:[['3008B','M'],['3010B','M'],['3007B','M'],['3012B','M'],['3001B','S'],['3009B','S'],['3023B','S']],
+},
+str4:{
+  label:'STR — FIAT Inflow (crypto purchase leg 1)', type:'STR',
+  m:[
+    ['0002M','primary','Mandatory when the fiat inflow is well-founded ML suspicion — source of funds unverified, funds from a high-risk jurisdiction, or inflow pattern inconsistent with declared profile.'],
+    ['0003M','sit','Use when the fiat funds can be traced to a specific predicate offence — e.g. proceeds from a confirmed fraud scheme deposited before crypto purchase.'],
+    ['0004M','sit','Use when the fiat sender or the ordering bank account is linked to a sanctioned individual or terrorist organisation.'],
+    ['0001M','sit','Use when the fiat inflow is slightly suspicious — documentation is present but incomplete, or the amount is at the upper edge of the customer\'s normal range. Specific payment must be the STR anchor.'],
+    ['0024M','fup','Follow-up. File when the relationship is terminated following a mandatory report on the fiat payment leg.'],
+    ['0023M','fup','Follow-up. File when the relationship is terminated following a voluntary 0001M report on this payment.'],
+  ],
+  v:[
+    ['1004V','Fraud - Social Engineering','Most common','Fiat funds deposited as the first leg of a crypto purchase are frequently proceeds from scams, phishing, or social engineering.'],
+    ['1130V','Tax misdemeanor / 300,000 CHF','Mandatory if tax','Mandatory if the SOW investigation reveals undeclared assets or income indicating tax evasion exceeding CHF 300,000.'],
+    ['1139V','Corruption','Situational','Use when the fiat source is linked to a PEP or public official — bribery proceeds being converted to crypto is a known typology.'],
+    ['1116V','International sanctions','Mandatory if sanctions','Mandatory when the ordering account or counterparty bank is on SECO, OFAC, or UN lists.'],
+    ['1013V','Criminal organization - Money mule','Situational','Use when the fiat inflow is structured across multiple payments from different senders — coordinated placement by an organised group.'],
+    ['1147V','Bankruptcy / debt crimes','Situational','Use when the investigation reveals the fiat source involves concealed assets from a bankruptcy or insolvency proceeding.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Last resort when the fiat inflow is clearly suspicious but no specific predicate offence can be identified from the payment data.'],
+  ],
+  g:[
+    ['2018G','Transactions-monitoring','Mandatory','The TMS alert that flagged the fiat inflow. Document the rule name, alert ID, amount threshold, and the date the alert was generated.'],
+    ['2022G','Economic background','Mandatory','Core suspicion factor for the fiat leg — the inflow amount or frequency is inconsistent with the customer\'s declared income, business, or source of wealth.'],
+    ['2017G','Smurfing','Situational','Use when the fiat is structured across multiple smaller payments to stay below the CHF 1,000 or CHF 25,000 thresholds.'],
+    ['2013G','High-risk countries','Situational','Use when the fiat originates from a high-risk jurisdiction — FATF grey/black list, SECO embargo country, or a bank with known AML deficiencies.'],
+    ['2004G','Transitory/Pass-through account','Situational','Use when the fiat is received and immediately applied to a crypto purchase with no holding period — the custody account is being used purely as a pass-through.'],
+    ['2009G','Third-party information','Situational','Use when a fraud recall from the sending bank, a victim report, or information from another institution triggers the review of the fiat inflow.'],
+    ['2012G','Loan transaction','Situational','Use when the fiat source is claimed to be a loan but the lender, terms, or repayment structure are unclear or implausible.'],
+  ],
+  b:[['3008B','M'],['3010B','M'],['3007B','S'],['3013B','S'],['3009B','S'],['3012B','S'],['3006B','S'],['3023B','S']],
+},
+str5:{
+  label:'STR — VA Purchase (crypto purchase leg 2)', type:'STR',
+  m:[
+    ['0002M','primary','Core mandatory code for the purchase leg. Use when source of funds is unverified, customer risk is MEDIUM/HIGH, or the purchase is inconsistent with the declared profile. File linking both the fiat debit and VA allocation transactions.'],
+    ['0003M','primary','Use when the fiat used for the purchase is confirmed as derived from a specific predicate offence — the purchase is the placement-stage transaction. Source of funds documentation is a required attachment.'],
+    ['0004M','primary','Primary if TF. Mandatory when the purchased asset is destined for a TF-linked wallet, or the fiat source is linked to a sanctioned individual or terrorist entity. Upgrades from situational to primary in STR context due to transaction anchoring.'],
+    ['0005M','primary','Primary if onboarding fails. Use when the customer attempts the purchase during onboarding and KYC is refused or fails — the attempted purchase is the transaction anchor. Upgrades to primary in STR context.'],
+    ['0001M','sit','Use for fully KYC\'d LOW-risk retail customers where the specific purchase (asset choice, amount, or timing) is unusual but below the Art. 9 threshold.'],
+    ['0024M','fup','Follow-up. File when the relationship is terminated following a mandatory report on the VA purchase. Cross-reference the S4 STR filing ID if the fiat leg was reported separately.'],
+    ['0023M','fup','Follow-up. File when the relationship is terminated following a voluntary 0001M report on this purchase.'],
+  ],
+  v:[
+    ['1004V','Fraud - Social Engineering','Primary','Most common at the VA purchase stage — proceeds from phishing, romance scams, investment fraud, or social engineering being converted to crypto to obscure origin.'],
+    ['1206V','Money laundering - general','Primary','Use when the purchase is clearly a layering step — fiat of unknown origin being converted to VA — but no specific predicate offence can be established from available data.'],
+    ['1014V','Financing terrorism','Mandatory if TF','Use when the purchase is funded by a sanctioned individual or the purchased asset is intended for a TF-linked wallet. Always file with 1116V for sanctions cases.'],
+    ['1116V','International sanctions','Mandatory if sanctions','Use when the fiat source account or the intended destination wallet for the purchased asset is on SECO, OFAC, UN, or EU consolidated lists.'],
+    ['1003V','Unauthorized data access - Hacking','Situational','Use when the fiat used for the purchase is traced to a hacked account or stolen credentials.'],
+    ['1007V','Extortion / Ransomware','Situational','Use when the fiat originates from a ransomware payment or extortion scheme.'],
+    ['1139V','Corruption','Situational','Use when the customer is a PEP or linked to a public official and the source of fiat funds is unexplained or inconsistent with known income.'],
+    ['1130V','Tax misdemeanor / 300,000 CHF','Mandatory if tax','Mandatory if the SOW investigation reveals undeclared assets exceeding CHF 300,000 being used to fund the crypto purchase.'],
+    ['1013V','Criminal organization - Money mule','Situational','Use when multiple accounts purchase the same asset simultaneously from the same IP/device — coordinated layering by an organised group.'],
+    ['1207V','Termination technical code','Mandatory','Technical code — always file with 0024M when the relationship is terminated as a result of the mandatory VA purchase report.'],
+    ['1131V','Not classifiable / Last resort','Last resort','Last resort when the purchase is clearly suspicious but no specific predicate offence can be established.'],
+  ],
+  g:[
+    ['2018G','Transactions-monitoring','Mandatory','The TMS alert covering the purchase event. Document the rule, alert ID, and whether the alert covered the fiat leg, the VA allocation, or both.'],
+    ['2022G','Economic background','Mandatory','The source of funds mismatch — the fiat used for the purchase is inconsistent with the customer\'s declared income, business, or source of wealth profile.'],
+    ['2008G','Currency exchange','Mandatory','Always applicable — the fiat-to-VA conversion is itself a currency exchange event. Document the exchange rate, asset purchased, and whether it is a privacy coin or high-risk asset.'],
+    ['2013G','High-risk countries','Situational','Use when the fiat originated from a high-risk jurisdiction or the purchased VA is intended for transfer to a wallet in a sanctioned or embargoed country.'],
+    ['2017G','Smurfing','Situational','Use when the purchase is split across multiple smaller buy orders to stay below internal thresholds.'],
+    ['2004G','Transitory/Pass-through account','Situational','Use when the purchased VA is immediately transferred to an external wallet — the custody account is used purely as a pass-through conversion point.'],
+    ['2006G','Opening of account','Situational','Use when the account was recently opened and the VA purchase is the first or only transaction — a purpose-built account for a single conversion event.'],
+    ['2103G','Termination','Mandatory if closed','Mandatory when the VA purchase leads directly to account closure. Always present in the 0024M follow-up filing.'],
+  ],
+  b:[['3008B','M'],['3010B','M'],['3013B','M'],['3012B','M'],['3007B','S'],['3009B','S'],['3006B','S'],['3023B','S'],['3014B','S']],
+},
+};
+
+// ─── STATE ────────────────────────────────────────────────────────────
+let cur = null;
+const SEL = {m:new Set(), v:new Set(), g:new Set(), b:new Set()};
+
+// ─── PICK SCENARIO ────────────────────────────────────────────────────
+function pick(btn, id) {
+  document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('sar-on','str-on'));
+  const sc = SCENARIOS[id];
+  btn.classList.add(sc.type==='SAR' ? 'sar-on' : 'str-on');
+  cur = id;
+  // clear selections
+  SEL.m.clear(); SEL.v.clear(); SEL.g.clear(); SEL.b.clear();
+  render();
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────
+function render() {
+  const sc = SCENARIOS[cur];
+  document.getElementById('hint').style.display = 'none';
+  document.getElementById('panels').style.display = 'block';
+  document.getElementById('dock').style.display = 'flex';
+
+  renderM(sc);
+  renderB(sc);
+  renderV(sc);
+  renderG(sc);
+  updateCounts();
+}
+
+function whenCls(w) {
+  if(w==='primary') return 'mw-primary';
+  if(w==='fup') return 'mw-fup';
+  return 'mw-sit';
+}
+function whenLabel(w) {
+  if(w==='primary') return 'Primary';
+  if(w==='sit') return 'Situational';
+  if(w==='fup') return 'Follow-up';
+  return '';
+}
+
+function renderM(sc) {
+  const el = document.getElementById('col-m');
+  el.innerHTML = sc.m.map(([code, when, desc]) => {
+    const noDesc = !desc;
+    const selCls = SEL.m.has(code) ? 'sel' : '';
+    const dotEl = `<div class="m-sel-dot"></div>`;
+    const topEl = `<div class="m-top">
+      <span class="m-code">${code}</span>
+      ${when ? `<span class="m-when ${whenCls(when)}">${whenLabel(when)}</span>` : ''}
+      ${dotEl}
+    </div>`;
+    const descEl = desc ? `<div class="m-desc">${desc}</div>` : `<div class="m-desc" style="color:var(--gl);font-style:italic">No description available in source document.</div>`;
+    const mOnclick = noDesc ? '' : `toggleM(this,'${code}')`;
+    return `<div class="m-item ${selCls} ${noDesc?'no-desc':''}" onclick="${mOnclick}">
+      ${topEl}${descEl}
+    </div>`;
+  }).join('');
+}
+
+function renderV(sc) {
+  const el = document.getElementById('col-v');
+  const t1 = sc.v.filter(([c])=>vTier(c)===1);
+  const t2 = sc.v.filter(([c])=>vTier(c)===2);
+  let html = '';
+  if(t1.length) {
+    html += `<div class="tier-sep">Tier 1 — Primary</div>`;
+    html += t1.map(([code,name,when,desc]) => vRow(code,name,when,desc,1)).join('');
+  }
+  if(t2.length) {
+    html += `<div class="tier-sep">Tier 2 — Secondary</div>`;
+    html += t2.map(([code,name,when,desc]) => vRow(code,name,when,desc,2)).join('');
+  }
+  el.innerHTML = html;
+}
+
+function vRow(code,name,when,desc,tier) {
+  const sel = SEL.v.has(code) ? 'sel' : '';
+  return `<div class="v-item t${tier} ${sel}" onclick="toggleV(this,'${code}')">
+    <div class="v-top">
+      <span class="v-code">${code}</span>
+      <span class="v-name">${name}</span>
+      <span class="v-when">${when}</span>
+      <div class="v-chk"></div>
+    </div>
+    <div class="v-desc">${desc}</div>
+  </div>`;
+}
+
+function renderG(sc) {
+  const el = document.getElementById('col-g');
+  const t1 = sc.g.filter(([c])=>gTier(c)===1);
+  const t2 = sc.g.filter(([c])=>gTier(c)===2);
+  let html = '';
+  if(t1.length) {
+    html += `<div class="tier-sep">Tier 1 — Primary</div>`;
+    html += t1.map(([code,name,when,desc]) => gRow(code,name,when,desc,1)).join('');
+  }
+  if(t2.length) {
+    html += `<div class="tier-sep">Tier 2 — Secondary</div>`;
+    html += t2.map(([code,name,when,desc]) => gRow(code,name,when,desc,2)).join('');
+  }
+  el.innerHTML = html;
+}
+
+function gRow(code,name,when,desc,tier) {
+  const sel = SEL.g.has(code) ? 'sel' : '';
+  return `<div class="g-item t${tier} ${sel}" onclick="toggleG(this,'${code}')">
+    <div class="v-top">
+      <span class="v-code">${code}</span>
+      <span class="v-name">${name}</span>
+      <span class="v-when">${when}</span>
+      <div class="g-chk"></div>
+    </div>
+    <div class="v-desc">${desc}</div>
+  </div>`;
+}
+
+function renderB(sc) {
+  const el = document.getElementById('col-b');
+  const mand = sc.b.filter(([,s])=>s==='M');
+  const sit  = sc.b.filter(([,s])=>s==='S');
+  let html = '';
+  if(mand.length) {
+    html += mand.map(([code,s]) => bRow(code,s)).join('');
+  }
+  if(sit.length) {
+    if(mand.length) html += `<div class="tier-sep" style="margin-top:8px">Situational</div>`;
+    html += sit.map(([code,s]) => bRow(code,s)).join('');
+  }
+  el.innerHTML = html;
+}
+
+function bRow(code, status) {
+  const [name, desc] = BD[code] || [code, ''];
+  const sel = SEL.b.has(code) ? 'sel' : '';
+  const cls = status==='M' ? 'bm' : 'bs';
+  const label = status==='M' ? 'Mandatory' : 'Situational';
+  return `<div class="b-item ${cls} ${sel}" onclick="toggleB(this,'${code}')">
+    <div class="b-top">
+      <span class="b-code">${code}</span>
+      <span class="b-status">${label}</span>
+      <div class="b-chk"></div>
+    </div>
+    <div class="b-name">${name}</div>
+    <div class="b-desc">${desc}</div>
+  </div>`;
+}
+
+// ─── TOGGLE ───────────────────────────────────────────────────────────
+function toggleM(el, code) { toggle(el, SEL.m, code, 'm'); }
+function toggleV(el, code) { toggle(el, SEL.v, code, 'v'); }
+function toggleG(el, code) { toggle(el, SEL.g, code, 'g'); }
+function toggleB(el, code) { toggle(el, SEL.b, code, 'b'); }
+
+function toggle(el, set, code, type) {
+  if(set.has(code)) { set.delete(code); el.classList.remove('sel'); }
+  else { set.add(code); el.classList.add('sel'); }
+  updateCounts();
+}
+
+function updateCounts() {
+  const total = SEL.m.size + SEL.v.size + SEL.g.size + SEL.b.size;
+  document.getElementById('dock-n').textContent = total;
+  document.getElementById('cnt-m').textContent = SEL.m.size + ' sel.';
+  document.getElementById('cnt-v').textContent = SEL.v.size + ' sel.';
+  document.getElementById('cnt-g').textContent = SEL.g.size + ' sel.';
+  document.getElementById('cnt-b').textContent = SEL.b.size + ' sel.';
+}
+
+function clearAll() {
+  SEL.m.clear(); SEL.v.clear(); SEL.g.clear(); SEL.b.clear();
+  document.querySelectorAll('.sel').forEach(e => e.classList.remove('sel'));
+  updateCounts();
+}
+
+// ─── SUMMARY ──────────────────────────────────────────────────────────
+function openSummary() {
+  const sc = SCENARIOS[cur];
+  const total = SEL.m.size + SEL.v.size + SEL.g.size + SEL.b.size;
+  if(total === 0) {
+    document.getElementById('modal-bd').innerHTML = '<div class="empty-sum">No codes selected.<br>Select the applicable codes for this case and come back here.</div>';
+  } else {
+    let html = `<div style="font-size:12px;color:var(--gr);margin-bottom:12px;padding:8px 10px;background:#F8F8F8;border-radius:6px"><b>${sc.label}</b> · ${total} code(s) selected</div>`;
+
+    if(SEL.m.size) {
+      html += section('M-Codes — Report Modules', [...SEL.m].map(c => `<span class="sum-pill sp-m">${c}</span>`).join(''));
+    }
+    if(SEL.v.size) {
+      const t1 = [...SEL.v].filter(c=>vTier(c)===1);
+      const t2 = [...SEL.v].filter(c=>vTier(c)===2);
+      let pills = '';
+      if(t1.length) pills += t1.map(c=>`<span class="sum-pill sp-v1">${c}</span>`).join('');
+      if(t2.length) pills += t2.map(c=>`<span class="sum-pill sp-v2">${c} <span style="opacity:.6;font-size:9px">T2</span></span>`).join('');
+      html += section('V-Codes — Predicate Offences', pills);
+    }
+    if(SEL.g.size) {
+      const t1 = [...SEL.g].filter(c=>gTier(c)===1);
+      const t2 = [...SEL.g].filter(c=>gTier(c)===2);
+      let pills = '';
+      if(t1.length) pills += t1.map(c=>`<span class="sum-pill sp-g1">${c}</span>`).join('');
+      if(t2.length) pills += t2.map(c=>`<span class="sum-pill sp-g2">${c} <span style="opacity:.6;font-size:9px">T2</span></span>`).join('');
+      html += section('G-Codes — Grounds for Filing', pills);
+    }
+    if(SEL.b.size) {
+      const mand = [...SEL.b].filter(c => sc.b.find(([bc])=>bc===c)?.[1]==='M');
+      const sit  = [...SEL.b].filter(c => sc.b.find(([bc])=>bc===c)?.[1]==='S');
+      let pills = '';
+      if(mand.length) pills += mand.map(c=>`<span class="sum-pill sp-bm">${c}</span>`).join('');
+      if(sit.length)  pills += sit.map(c=>`<span class="sum-pill sp-bs">${c}</span>`).join('');
+      html += section('B-Codes — Attachments', pills);
+    }
+    document.getElementById('modal-bd').innerHTML = html;
+  }
+  document.getElementById('copy-ok').style.display = 'none';
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function section(title, content) {
+  return `<div class="sum-section"><div class="sum-head">${title}</div><div class="sum-codes">${content}</div></div>`;
+}
+
+function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+function copySummary() {
+  const sc = SCENARIOS[cur];
+  let lines = [sc.label, ''];
+  if(SEL.m.size) lines.push('M-CODES: ' + [...SEL.m].join(', '));
+  if(SEL.v.size) lines.push('V-CODES: ' + [...SEL.v].join(', '));
+  if(SEL.g.size) lines.push('G-CODES: ' + [...SEL.g].join(', '));
+  if(SEL.b.size) lines.push('B-CODES: ' + [...SEL.b].join(', '));
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const ok = document.getElementById('copy-ok');
+    ok.style.display = 'inline';
+    setTimeout(()=>{ ok.style.display='none'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
